@@ -21,7 +21,6 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Seq.Api.Model;
 using Seq.Api.Model.Root;
 using Seq.Api.Serialization;
@@ -49,7 +48,8 @@ public sealed class SeqApiClient : IDisposable
     readonly JsonSerializer _serializer = JsonSerializer.Create(
         new JsonSerializerSettings
         {
-            Converters = { new StringEnumConverter(), new LinkCollectionConverter() },
+            Converters = { new StrictEnumConverter(), new LinkCollectionConverter() },
+            ContractResolver = new StrictEnumContractResolver(),
             DateParseHandling = DateParseHandling.None,
             FloatParseHandling = FloatParseHandling.Decimal
         });
